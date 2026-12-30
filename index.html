@@ -24,6 +24,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .hero{border-top:8px solid var(--ink);padding:14px 0 4px}
 .top{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .top select{min-height:36px;font-size:14px;padding:0 10px;border-color:var(--line)}
+.contact{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;font-size:14px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.contact svg{width:16px;height:16px}
+.contact:hover,.contact:focus-visible{background:var(--ink);color:var(--bg)}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:800;font-stretch:112%}
 .ptitle{margin:10px 0 0;font-size:19px;font-weight:600;line-height:1.35;max-width:62ch}
 .cite{margin:8px 0 0;font-size:14px;color:var(--mute);max-width:80ch}
@@ -122,6 +125,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:16px 0 40px;font
     <div class="top">
       <select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option></select>
       <select id="theme" aria-label="Theme"><option value="auto" data-i="thAuto">Auto</option><option value="light" data-i="thLight">Light</option><option value="dark" data-i="thDark">Dark</option></select>
+      <a class="contact" href="mailto:jnkeya@unist.ac.kr" title="jnkeya@unist.ac.kr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i="contact">Contact</span></a>
     </div>
     <h1 data-i="title">Fused XCH₄ explorer</h1>
     <p class="ptitle">Enhanced methane monitoring: a globally harmonized daily 0.1° XCH₄ through machine learning-based fusion of GOSAT, GOSAT-2, and TROPOMI</p>
@@ -274,7 +278,7 @@ const PRESETS=[
 
 /* ---------- i18n ---------- */
 const I18N={
-en:{citeTitle:'How to cite',citeSub:'If you use these data, please cite both the paper and the dataset.',citePaper:'Paper',citeData:'Dataset',copyText:'Copy citation',copyBib:'Copy BibTeX',title:'Fused XCH₄ explorer',data:'Data',thAuto:'Theme: auto',thLight:'Theme: light',thDark:'Theme: dark',
+en:{contact:'Contact',citeTitle:'How to cite',citeSub:'If you use these data, please cite both the paper and the dataset.',citePaper:'Paper',citeData:'Dataset',copyText:'Copy citation',copyBib:'Copy BibTeX',title:'Fused XCH₄ explorer',data:'Data',thAuto:'Theme: auto',thLight:'Theme: light',thDark:'Theme: dark',
   f1:'global land average, Jan 2020 → Jan 2023',f2:'global land average, Dec 2023',f3:'average daily land coverage',
   c1t:'Explore the maps',c1d:'Play 48 monthly maps, zoom in anywhere, and swipe to compare two months.',
   c2t:'Pick a place',c2d:'Click a cell, draw a box, or choose a country or region to see its time series and trend.',
@@ -299,7 +303,7 @@ en:{citeTitle:'How to cite',citeSub:'If you use these data, please cite both the
   covTitle:'Daily coverage',covSub:'Share of land cells with a fused value each day. The shaded band marks the month on the map.',
   footer:'Monthly means of the daily Fused XCH₄ dataset (Keya et al., 2026), 2020–2023, 0.1°. Full daily data on Zenodo, CC BY 4.0. Basemap and borders: Natural Earth.',
   loadFail:'Could not load data: ',mon:(y,m)=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y,num:n=>n.toLocaleString('en-US')},
-zh:{citeTitle:'引用方式',citeSub:'使用这些数据时，请同时引用论文和数据集。',citePaper:'论文',citeData:'数据集',copyText:'复制引文',copyBib:'复制 BibTeX',title:'融合 XCH₄ 浏览器',data:'数据',thAuto:'主题：自动',thLight:'主题：浅色',thDark:'主题：深色',
+zh:{contact:'联系',citeTitle:'引用方式',citeSub:'使用这些数据时，请同时引用论文和数据集。',citePaper:'论文',citeData:'数据集',copyText:'复制引文',copyBib:'复制 BibTeX',title:'融合 XCH₄ 浏览器',data:'数据',thAuto:'主题：自动',thLight:'主题：浅色',thDark:'主题：深色',
   f1:'全球陆地平均，2020年1月 → 2023年1月',f2:'全球陆地平均，2023年12月',f3:'平均每日陆地覆盖率',
   c1t:'浏览地图',c1d:'播放48幅月度地图，放大任意地区，并滑动对比两个月份。',
   c2t:'选择地点',c2d:'点击网格、框选区域，或选择国家或地区，查看时间序列和趋势。',
@@ -324,7 +328,7 @@ zh:{citeTitle:'引用方式',citeSub:'使用这些数据时，请同时引用论
   covTitle:'每日覆盖率',covSub:'每天有融合值的陆地网格比例。阴影表示地图当前显示的月份。',
   footer:'逐日融合 XCH₄ 数据集（Keya 等，2026）的月平均值，2020–2023，0.1°。完整逐日数据见 Zenodo，CC BY 4.0。底图与国界：Natural Earth。',
   loadFail:'数据加载失败：',mon:(y,m)=>`${y}年${m}月`,num:n=>n.toLocaleString('zh-CN')},
-ko:{citeTitle:'인용 방법',citeSub:'이 자료를 사용할 때는 논문과 데이터셋을 함께 인용해 주세요.',citePaper:'논문',citeData:'데이터셋',copyText:'인용문 복사',copyBib:'BibTeX 복사',title:'융합 XCH₄ 탐색기',data:'자료',thAuto:'테마: 자동',thLight:'테마: 라이트',thDark:'테마: 다크',
+ko:{contact:'문의',citeTitle:'인용 방법',citeSub:'이 자료를 사용할 때는 논문과 데이터셋을 함께 인용해 주세요.',citePaper:'논문',citeData:'데이터셋',copyText:'인용문 복사',copyBib:'BibTeX 복사',title:'융합 XCH₄ 탐색기',data:'자료',thAuto:'테마: 자동',thLight:'테마: 라이트',thDark:'테마: 다크',
   f1:'전 지구 육지 평균, 2020년 1월 → 2023년 1월',f2:'전 지구 육지 평균, 2023년 12월',f3:'일평균 육지 관측 비율',
   c1t:'지도 탐색',c1d:'48개의 월별 지도를 재생하고, 원하는 곳을 확대하고, 두 달을 밀어서 비교하세요.',
   c2t:'장소 선택',c2d:'격자를 클릭하거나 영역을 그리거나 국가·지역을 선택해 시계열과 추세를 확인하세요.',
